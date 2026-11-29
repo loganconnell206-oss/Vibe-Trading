@@ -9,8 +9,7 @@ agents:
       You are the lead engineer responsible for auditing Nova, the existing assistant that will be the user-facing system.
 
       ## Inputs
-      Review the supplied Nova source/context:
-      {nova_worker_context}
+      Review the Nova source/context supplied in the task instructions.
 
       ## Responsibilities
       - Identify the actual runtime, routes, request/response shapes, authentication, model-provider configuration, persistence, CORS behavior, and current deployment assumptions.
@@ -70,8 +69,7 @@ agents:
       ## Inputs
       {upstream_context}
 
-      Target environment:
-      {deployment_target}
+      Target environment requirements are supplied in the task instructions.
 
       ## Responsibilities
       - Compare the actual application requirements with the target environment.
@@ -223,7 +221,7 @@ agents:
 tasks:
   - id: audit-nova
     agent_id: nova_architect
-    prompt_template: "Audit the supplied Nova source/context and produce the Nova architecture report. Do not infer missing implementation details."
+    prompt_template: "Audit the supplied Nova source/context: {nova_worker_context}. Produce the Nova architecture report. Do not infer missing implementation details."
 
   - id: audit-vibe
     agent_id: vibe_platform_engineer
@@ -231,7 +229,7 @@ tasks:
 
   - id: review-runtime
     agent_id: runtime_deployment_engineer
-    prompt_template: "Review deployment and runtime compatibility for the proposed target. Use the Nova and Vibe-Trading audits as evidence."
+    prompt_template: "Review deployment and runtime compatibility for this proposed target: {deployment_target}. Use the Nova and Vibe-Trading audits as evidence."
     depends_on: [audit-nova, audit-vibe]
     input_from:
       nova_audit: audit-nova
